@@ -1,31 +1,31 @@
-# Grant Culbertson — Portfolio
+# Grant Culbertson — Software Engineering Portfolio
 
-A personal portfolio website for presenting selected projects, technical skills, education, and contact information to prospective employers and collaborators. The site is a static HTML, CSS, and JavaScript project with no build step.
+I am primarily focused on software engineering, including AI systems, backend development, and full stack applications. I build software to solve practical problems, and I can apply that engineering foundation to biological, biochemical, and chemical challenges.
+
+This repository contains my portfolio site, built with static HTML, CSS, and JavaScript. It has no build step.
 
 ## Portfolio pages
 
-- [`index.html`](index.html) is the computational biology, bioinformatics, biochemistry, and chemistry portfolio.
-- [`tech.html`](tech.html) is the software engineering, AI systems, backend, and full stack portfolio.
-
-Use the page that best matches the role or audience. The pages are intentionally independent so each can present a focused story.
+- [`tech.html`](tech.html) is the primary portfolio for software engineering, AI systems, backend, and full stack work.
+- [`index.html`](index.html) highlights projects applying programming and computational methods to biology, biochemistry, and chemistry.
 
 ## Run locally
 
-Open `index.html` or `tech.html` in a browser. For local hosting, run a static file server from this directory, for example:
+Open `tech.html` or `index.html` in a browser. To serve the site locally, run this command from the repository directory:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000` and choose a page.
+Then visit `http://localhost:8000` for the main page or `http://localhost:8000/tech.html` for the software-focused portfolio.
 
 ## Project files
 
 - `index.html`, `tech.html` — portfolio content and page structure
 - `styles.css` — shared visual styles and responsive layout
-- `script.js` — animated background, reveal effects, and interactive portfolio elements
+- `script.js` — animated background, reveal effects, and interactive elements
 - `alexandria-visual.png`, `seqcheckflow-results/` — project screenshots and visual results
 
 ## Publishing
 
-The repository is configured for GitHub at [github.com/Gculb/Portfolio](https://github.com/Gculb/Portfolio). It can be published as a static site with GitHub Pages; the root `index.html` serves as the default page, and `tech.html` is available as `/tech.html`.
+This repository is configured for [GitHub](https://github.com/Gculb/Portfolio) and can be published as a static site with GitHub Pages. The root `index.html` is the default page; `tech.html` is available at `/tech.html`.
