@@ -143,6 +143,119 @@
       <div class="intro-grid"><p class="lead reveal">My software work also includes tools and analysis for biological, biochemical, and chemical problems.</p><div class="proof-list reveal"><div><span>Biology & chemistry</span>Bioinformatics workflows, molecular visualization, and computational chemistry.</div><div><span>Scientific data</span>Reproducible analysis, sequence workflows, and interactive scientific visualization.</div></div></div>
     </section>
 
+    <section class="section" id="scientific-work">
+      <div class="section-heading reveal"><p class="eyebrow">Applied scientific software</p><h2>Engineering tools for biological data.</h2></div>
+      <div class="project-grid">
+        <article class="project-card featured seqcheck-card reveal">
+          <div class="project-content">
+            <p class="project-kicker">Reproducible workflow engineering · Genomics</p>
+            <h3><i class="fas fa-dna"></i> SeqCheckFlow</h3>
+            <div class="project-role">
+              <span>Focus: Pipeline design, validation, benchmarking, and reporting</span>
+              <span>Stack: Python, R, Nextflow, Docker</span>
+              <span>Domain: Genomics file QC, RNA-seq, and regional variant calling</span>
+            </div>
+            <p class="project-core-claim">Built reproducible workflows that validate genomics files, process RNA-seq data, and benchmark a regional variant-calling workflow against direct-tool baselines.</p>
+            <div class="seqcheck-metrics">
+              <div><span>RNA-seq libraries</span><strong>8</strong><small>Salmon mapping: 92.3–93.9%</small></div>
+              <div><span>HG002 chr21 interval</span><strong>0.9979</strong><small>F1 across 976,775 confident bases</small></div>
+              <div><span>Workflow stages</span><strong>3</strong><small>File QC, RNA-seq, regional benchmark</small></div>
+            </div>
+            <ul class="impact-list">
+              <li>Used Nextflow to orchestrate fastp, Salmon, tximport, and DESeq2 for an eight-library airway RNA-seq reanalysis.</li>
+              <li>Added file validation and format-specific reporting, plus a regional HG002 benchmark against GIAB truth data.</li>
+              <li>Organized outputs into reports and plots for workflow QC and result review.</li>
+            </ul>
+            <p class="seqcheck-caveat">Results are exploratory: the variant score covers one regional interval, and the RNA-seq analysis had four donor pairs. They do not establish broad biological or clinical validity.</p>
+            <div class="tag-row"><span>Python</span><span>R / DESeq2</span><span>Nextflow</span><span>Docker</span><span>Pipeline testing</span></div>
+            <div class="project-links">
+              <a href="https://github.com/Gculb/SeqCheckFlow" target="_blank" rel="noreferrer">Repository</a>
+              <a href="https://github.com/Gculb/SeqCheckFlow/blob/main/ARCHITECTURE.md" target="_blank" rel="noreferrer">Architecture</a>
+              <a href="https://github.com/Gculb/SeqCheckFlow/blob/main/docs/dashboard.html" target="_blank" rel="noreferrer">Results dashboard</a>
+            </div>
+          </div>
+          <div class="seqcheck-results">
+            <figure class="seqcheck-heatmap">
+              <img src="seqcheckflow-results/airway-expression-heatmap.svg" alt="Row z-scored normalized expression for the 18 most variable genes across eight paired airway RNA-seq samples">
+              <figcaption><strong>Expression heatmap:</strong> each row is scaled independently. Red and blue show higher and lower expression relative to that gene’s average across these samples; colors should not be compared between different genes. This exploratory visualization does not show statistical significance.</figcaption>
+            </figure>
+            <h4 class="seqcheck-gallery-title">RNA-seq and variant benchmark results</h4>
+            <div class="seqcheck-gallery">
+              <figure><img src="seqcheckflow-results/airway-pca.png" alt="Principal component analysis of eight airway RNA-seq samples"><figcaption>RNA-seq sample relationships · PCA</figcaption></figure>
+              <figure><img src="seqcheckflow-results/airway-sample-qc.png" alt="Per-sample Q30 read quality and Salmon mapping rates"><figcaption>Read quality and mapping rates</figcaption></figure>
+              <figure><img src="seqcheckflow-results/airway-crispld2-paired.png" alt="Paired CRISPLD2 normalized counts for untreated and treated donor samples"><figcaption>CRISPLD2 counts by donor and condition</figcaption></figure>
+              <figure><img src="seqcheckflow-results/airway-ma.png" alt="DESeq2 MA plot of log fold change against mean expression"><figcaption>Differential expression · MA plot</figcaption></figure>
+              <figure><img src="seqcheckflow-results/airway-volcano.png" alt="DESeq2 volcano plot of fold change and adjusted p-values"><figcaption>Differential expression · volcano plot</figcaption></figure>
+              <figure><img src="seqcheckflow-results/hg002-accuracy-parity.svg" alt="HG002 chromosome 21 regional variant benchmark wrapper parity and GIAB truth-set metrics"><figcaption>HG002 · wrapper parity and truth-set scores</figcaption></figure>
+              <figure><img src="seqcheckflow-results/hg002-chr21-region-accuracy.svg" alt="Variant-calling accuracy across tested HG002 chromosome 21 regions"><figcaption>HG002 · regional accuracy</figcaption></figure>
+              <figure><img src="seqcheckflow-results/hg002-runtime-memory.svg" alt="Runtime and memory measurements for the HG002 chromosome 21 benchmark"><figcaption>HG002 · runtime and memory</figcaption></figure>
+            </div>
+
+            <section class="seqcheck-architecture" aria-labelledby="seqcheck-architecture-title">
+              <div class="seqcheck-architecture-heading">
+                <p class="project-kicker">System design</p>
+                <h4 id="seqcheck-architecture-title">How SeqCheckFlow is organized</h4>
+                <p>Three distinct paths share a reproducible reporting approach: local file summaries, an airway RNA-seq workflow, and a regional variant-calling benchmark. Nextflow coordinates staged analysis; outputs include quality checks, tables, plots, and reports.</p>
+              </div>
+              <div class="seq-arch-lane">
+                <h5>01 · Local file QC and summary</h5>
+                <p>For a local FASTA, FASTQ, VCF, BAM, or CRAM input, the CLI detects the format, validates the file, runs format-specific checks, and writes JSON and text summaries. This single-file path does not download reads, align sequences, or call variants. NCBI download and remote BLAST helpers are separate opt-in operations.</p>
+                <div class="seq-arch-flow" aria-label="Local genomics file flows through format detection, validation, and format-specific analysis to JSON and text reports">
+                  <div class="seq-arch-node">Local genomics file</div><span aria-hidden="true">→</span>
+                  <div class="seq-arch-node">Detect format<br>and validate</div><span aria-hidden="true">→</span>
+                  <div class="seq-arch-node">Format-specific<br>metrics and checks</div><span aria-hidden="true">→</span>
+                  <div class="seq-arch-node seq-arch-output">JSON + text reports</div>
+                </div>
+              </div>
+              <div class="seq-arch-lane">
+                <h5>02 · Airway RNA-seq · Nextflow</h5>
+                <p>Eight paired libraries are fetched from ENA and checked for expected size, MD5, and gzip integrity. fastp trims reads and produces read QC; Salmon quantifies against Ensembl 112 references. The resulting quantifications branch into MultiQC summaries and an expression analysis using tximport and DESeq2.</p>
+                <div class="seq-arch-flow" aria-label="ENA paired reads are verified, trimmed and quality checked with fastp, then quantified with Salmon using Ensembl references">
+                  <div class="seq-arch-node">ENA paired FASTQ<br>8 libraries</div><span aria-hidden="true">→</span>
+                  <div class="seq-arch-node">Verify size, MD5<br>and gzip</div><span aria-hidden="true">→</span>
+                  <div class="seq-arch-node">fastp<br>trim + read QC</div><span aria-hidden="true">→</span>
+                  <div class="seq-arch-node">Salmon<br>Ensembl 112</div>
+                </div>
+                <div class="seq-arch-branches">
+                  <div><strong>QC branch</strong><span>fastp + Salmon metrics → MultiQC report</span></div>
+                  <div><strong>Expression branch</strong><span>quant.sf → tximport → DESeq2 → tables + plots</span></div>
+                </div>
+                <p class="seq-arch-note">The reanalysis includes four donor pairs. No genes passed the BH-adjusted p &lt; 0.05 threshold; with this sample size, that does not establish that treatment has no biological effect.</p>
+              </div>
+              <div class="seq-arch-lane">
+                <h5>03 · HG002 regional variant benchmark</h5>
+                <p>A separate workflow stages alignment and variant calling with BWA, samtools, and GATK using HG002 reads and GRCh38 resources. RTG vcfeval compares calls with the GIAB truth set within confident BED regions. A benchmark command compares the wrapper and direct-tool callsets on identical inputs.</p>
+                <div class="seq-arch-flow" aria-label="HG002 reads and reference enter staged Nextflow alignment and variant calling, then calls are evaluated against GIAB truth in confident regions">
+                  <div class="seq-arch-node">HG002 reads +<br>GRCh38 resources</div><span aria-hidden="true">→</span>
+                  <div class="seq-arch-node">Nextflow stages<br>BWA · samtools · GATK</div><span aria-hidden="true">→</span>
+                  <div class="seq-arch-node">Variant calls<br>and QC</div><span aria-hidden="true">→</span>
+                  <div class="seq-arch-node seq-arch-output">RTG vcfeval<br>GIAB truth + BED</div>
+                </div>
+                <p class="seq-arch-note">The 0.9979 F1 shown above is limited to one high-coverage chr21 interval across 976,775 confident bases, not a genome-wide performance claim.</p>
+              </div>
+            </section>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <p class="project-kicker">Reproducible machine learning · Sequence analysis</p>
+          <h3><i class="fas fa-brain"></i> Protein Classification</h3>
+          <div class="project-role">
+            <span>Focus: Consistent model comparison and evaluation</span>
+            <span>Stack: Python, Pandas, scikit-learn, Jupyter</span>
+            <span>Domain: Protein sequence classification</span>
+          </div>
+          <p class="project-core-claim">Compared six supervised learning algorithms on protein sequence data using a consistent preprocessing, training, and evaluation workflow.</p>
+          <ul class="impact-list">
+            <li>Built comparable scikit-learn pipelines to keep preprocessing and evaluation consistent across models.</li>
+            <li>Used the same dataset and evaluation approach to examine how model choices affect classification performance.</li>
+            <li>Documented the analysis in a reproducible notebook workflow.</li>
+          </ul>
+          <div class="tag-row"><span>Python</span><span>scikit-learn</span><span>Pandas</span><span>Model evaluation</span></div>
+          <div class="project-links"><a href="https://github.com/Gculb/Protein-Sequence-Project" target="_blank" rel="noreferrer">Repository</a></div>
+        </article>
+      </div>
+    </section>
     <section class="section" id="education">
       <div class="section-heading reveal"><p class="eyebrow">Education</p><h2>Computer science and biochemistry.</h2></div>
       <div class="education-grid reveal">
