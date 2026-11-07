@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Grant Culbertson is a bioinformatics and computational biology candidate with a biochemistry foundation and strengths in scientific software, AI engineering, and full-stack development.">
-  <title>Grant Culbertson | Bioinformatics & Computational Biology</title>
+  <meta name="description" content="Grant Culbertson builds AI systems, backend services, interactive applications, and data tools. Explore selected software engineering projects.">
+  <title>Grant Culbertson | Software & AI Engineering</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,562 +13,154 @@
 </head>
 <body>
   <canvas id="signal-canvas" aria-hidden="true"></canvas>
-
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Grant Culbertson home">
-      <span class="brand-mark">GC</span>
-      <span>Grant Culbertson</span>
-    </a>
+    <a class="brand" href="#top" aria-label="Grant Culbertson home"><span class="brand-mark">GC</span><span>Grant Culbertson</span></a>
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#projects" data-filter-link="target"><i class="fas fa-dna"></i> Primary Science</a>
-      <a href="#projects" data-filter-link="ai-backend"><i class="fas fa-robot"></i> AI / Backend</a>
-      <a href="#projects" data-filter-link="bioinformatics"><i class="fas fa-dna"></i> Bioinformatics</a>
-      <a href="#projects" data-filter-link="data-analytics"><i class="fas fa-chart-line"></i> Analytics</a>
-      <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero">
       <div class="hero-copy reveal">
-        <p class="eyebrow">Bioinformatics | Computational Biology | Biochemistry & Chemistry</p>
-        <h1>Bioinformatics and computational biology, powered by scientific software.</h1>
-        <p class="hero-text">
-          My primary career track is computational biology, biochemistry, and chemistry. I use scientific computing, bioinformatics, and molecular visualization to explore biological and chemical problems.
-        </p>
-        <p class="target-role"><strong>Primary:</strong> Computational Biologist · Biochemist · Chemist<br><strong>Secondary:</strong> AI Engineer · Scientific Developer · Full-Stack Engineer</p>
+        <p class="eyebrow">Software Engineering · AI Systems · Full Stack</p>
+        <h1>I build useful software around complex problems.</h1>
+        <p class="hero-text">Computer science graduate student with a biochemistry background, building AI backed applications, backend workflows, interactive tools, and data driven software.</p>
+        <p class="target-role"><strong>Target roles:</strong> Software Engineer · AI / Backend Engineer · Full Stack Developer</p>
         <div class="hero-actions">
-          <a class="button primary" href="#projects">View selected work</a>
+          <a class="button primary" href="#projects">Explore projects</a>
           <a class="button secondary" href="https://github.com/gculb" target="_blank" rel="noreferrer">GitHub</a>
         </div>
       </div>
-
-      <aside class="hero-panel reveal" aria-label="SeqCheckFlow genomics results">
-        <div class="panel-topline">SeqCheckFlow / Selected results</div>
-        <div class="metric">
-          <span class="metric-value">8</span>
-          <span class="metric-label">Airway RNA-seq libraries processed through fastp and Salmon</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">92.3–93.9%</span>
-          <span class="metric-label">Salmon mapping rates across the eight libraries</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">0.9979</span>
-          <span class="metric-label">F1 on one HG002 chr21 high-coverage interval</span>
-        </div>
+      <aside class="hero-panel reveal" aria-label="Alexandria retrieval evaluation results">
+        <div class="panel-topline">Alexandria / Retrieval evaluation</div>
+        <div class="metric"><span class="metric-value">0.81</span><span class="metric-label">MRR at K=5 across 104 EMS queries</span></div>
+        <div class="metric"><span class="metric-value">0.61</span><span class="metric-label">Recall at K=5; section-level protocol retrieval</span></div>
+        <div class="metric"><span class="metric-value">18 ms</span><span class="metric-label">Measured latency in one SignalProcessor prototype implementation</span></div>
       </aside>
     </section>
 
     <section class="section intro-section" id="about">
-      <div class="section-heading reveal">
-        <p class="eyebrow">About</p>
-        <h2>Scientific work first, with software depth to build the tools.</h2>
-      </div>
+      <div class="section-heading reveal"><p class="eyebrow">Approach</p><h2>From system design to the user interface.</h2></div>
       <div class="intro-grid">
-        <p class="lead reveal">
-          I bring a biochemistry foundation to computational biology, bioinformatics, and chemistry work, with the engineering range to develop scientific applications and analysis workflows.
-        </p>
+        <p class="lead reveal">I like building end-to-end products: connecting thoughtful interfaces to reliable services, data, and evaluation.</p>
         <div class="proof-list reveal">
-          <div><span>Primary track</span>Computational biology, biochemistry, and chemistry.</div>
-          <div><span>Secondary track</span>AI engineering, scientific development, and full-stack application work.</div>
-          <div><span>Independent exploration</span>Signal processing and audio analysis.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="tracks">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Positioning</p>
-        <h2>Scientific domain expertise, backed by engineering range.</h2>
-      </div>
-      <div class="skills-grid reveal">
-        <div id="data-systems">
-          <h3>Primary: Computational Biology & Chemistry</h3>
-          <p>Applying computational methods to biological and chemical questions through sequence analysis, molecular tools, and scientific visualization.</p>
-        </div>
-        <div id="ai-backend">
-          <h3>Secondary: AI Engineering</h3>
-          <p>Developing retrieval workflows, evaluation logic, LLM integrations, and data-driven applications.</p>
-        </div>
-        <div id="bioinformatics">
-          <h3>Scientific Development & Full Stack</h3>
-          <p>Building scientific applications, APIs, interactive visualizations, and end-to-end web tools.</p>
-        </div>
-        <div>
-          <h3>Curiosity Projects: Signal Processing</h3>
-          <p>Exploratory audio analysis, filtering, and classification alongside the primary scientific work.</p>
+          <div><span>AI systems</span>Retrieval, embeddings, orchestration, and evaluation.</div>
+          <div><span>Backend</span>TypeScript, APIs, real-time communication, and Dockerized workflows.</div>
+          <div><span>Frontend</span>React applications, interactive visualization, and browser-based tools.</div>
         </div>
       </div>
     </section>
 
     <section class="section" id="projects">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Selected work</p>
-        <h2>Projects that show build depth.</h2>
-      </div>
-
-      <div class="project-filters reveal" aria-label="Filter projects by role">
-        <button class="filter-chip filter-chip--active" type="button" data-filter="all" aria-pressed="true">All Projects</button>
-        <button class="filter-chip" type="button" data-filter="target" aria-pressed="false">Primary Science Track</button>
-        <button class="filter-chip" type="button" data-filter="secondary-track" aria-pressed="false">Secondary Engineering Track</button>
-        <button class="filter-chip" type="button" data-filter="ai-backend" aria-pressed="false">AI / Backend</button>
-        <button class="filter-chip" type="button" data-filter="bioinformatics" aria-pressed="false">Bioinformatics</button>
-        <button class="filter-chip" type="button" data-filter="data-analytics" aria-pressed="false">Data / Analytics</button>
-        <button class="filter-chip" type="button" data-filter="curiosity" aria-pressed="false">Curiosity Projects</button>
-      </div>
-
+      <div class="section-heading reveal"><p class="eyebrow">Selected work</p><h2>Software built to solve real problems.</h2></div>
       <div class="project-grid">
-
-        <!-- SeqCheckFlow – featured bioinformatics project -->
-        <article class="project-card featured seqcheck-card reveal" data-roles="target bioinformatics data-analytics">
-          <div class="project-content">
-            <p class="project-kicker">Featured bioinformatics workflow · Reproducible genomics</p>
-            <h3><i class="fas fa-dna"></i> SeqCheckFlow</h3>
-            <div class="project-role">
-              <span>Role: Bioinformatics workflow developer</span>
-              <span>Stack: Python, R, Nextflow, Docker</span>
-              <span>Focus: Genomics file QC, RNA-seq analysis, and regional variant-calling benchmarks</span>
-            </div>
-            <p class="project-core-claim">
-              Reproducible workflows for validating genomics files, analyzing an eight-library airway RNA-seq dataset, and comparing a regional HG002 variant-calling workflow with direct-tool baselines.
-            </p>
-            <div class="seqcheck-metrics">
-              <div><span>RNA-seq libraries</span><strong>8</strong><small>Salmon mapping: 92.3–93.9%</small></div>
-              <div><span>Differential expression</span><strong>0</strong><small>Genes at BH-adjusted p &lt; 0.05</small></div>
-              <div><span>HG002 chr21 interval</span><strong>0.9979</strong><small>F1 across 976,775 confident bases</small></div>
-            </div>
-            <aside class="seqcheck-interpretation">
-              <strong>Statistical significance is not biological importance.</strong>
-              <p>Adjusted p-values summarize evidence under a model and account for multiple testing; they do not measure effect size or tell us whether a change matters biologically. That judgment also needs the size and uncertainty of the effect, biological context, replication, and follow-up validation. With four donor pairs, zero genes passing the threshold does not show that treatment has no biological effect.</p>
-            </aside>
-            <p class="seqcheck-caveat">Exploratory RNA-seq reanalysis and regional benchmark results; these figures do not establish broad biological or clinical validity.</p>
-            <div class="tag-row"><span>Python</span><span>R / DESeq2</span><span>Nextflow</span><span>Docker</span><span>RNA-seq</span><span>Genomics QC</span></div>
-            <div class="project-links">
-              <a href="https://github.com/Gculb/SeqCheckFlow" target="_blank" rel="noreferrer">View repository</a>
-              <a href="https://github.com/Gculb/SeqCheckFlow/blob/main/ARCHITECTURE.md" target="_blank" rel="noreferrer">Architecture notes</a>
-              <a href="https://github.com/Gculb/SeqCheckFlow/blob/main/docs/dashboard.html" target="_blank" rel="noreferrer">Project dashboard</a>
-              <a href="https://github.com/Gculb/SeqCheckFlow/blob/main/docs/reports/airway-multiqc.html" target="_blank" rel="noreferrer">MultiQC report</a>
-            </div>
-          </div>
-          <div class="seqcheck-results">
-            <figure class="seqcheck-heatmap">
-              <img src="seqcheckflow-results/airway-expression-heatmap.svg" alt="Heatmap of row z-scored log2 normalized expression for the 18 most variable genes across eight paired airway RNA-seq samples">
-              <figcaption><strong>How to read the colors:</strong> red means a gene’s normalized expression is higher than its average across these samples; blue means lower; pale cells are near that gene’s average. Each row is scaled independently (row z-score), so colors compare samples within a gene—not expression levels between different genes. This exploratory view does not show statistical significance.</figcaption>
-            </figure>
-            <h4 class="seqcheck-gallery-title">Workflow results</h4>
-            <div class="seqcheck-gallery">
-              <figure><img src="seqcheckflow-results/airway-pca.png" alt="Principal component analysis of the eight airway RNA-seq samples"><figcaption>Sample relationships · PCA</figcaption></figure>
-              <figure><img src="seqcheckflow-results/airway-sample-qc.png" alt="Per-sample Q30 read quality and Salmon mapping rates"><figcaption>Per-sample read quality and mapping</figcaption></figure>
-              <figure><img src="seqcheckflow-results/airway-crispld2-paired.png" alt="Paired CRISPLD2 normalized counts for untreated and treated donor samples"><figcaption>CRISPLD2 expression by donor</figcaption></figure>
-              <figure><img src="seqcheckflow-results/airway-ma.png" alt="DESeq2 MA plot of log fold change against mean expression"><figcaption>DESeq2 · MA plot</figcaption></figure>
-              <figure><img src="seqcheckflow-results/airway-volcano.png" alt="DESeq2 volcano plot of fold change and adjusted p-values"><figcaption>DESeq2 · volcano plot</figcaption></figure>
-              <figure><img src="seqcheckflow-results/hg002-accuracy-parity.svg" alt="HG002 chr21 high-coverage interval variant-calling parity and GIAB truth-set metrics"><figcaption>HG002 · wrapper parity and truth-set scores</figcaption></figure>
-              <figure><img src="seqcheckflow-results/hg002-chr21-region-accuracy.svg" alt="Variant-calling accuracy across tested HG002 chromosome 21 regions"><figcaption>HG002 · regional accuracy</figcaption></figure>
-              <figure><img src="seqcheckflow-results/hg002-runtime-memory.svg" alt="Runtime and memory measurements for the HG002 chromosome 21 benchmark"><figcaption>HG002 · runtime and memory</figcaption></figure>
-            </div>
-            <section class="seqcheck-architecture" aria-labelledby="seqcheck-architecture-title">
-              <div class="seqcheck-architecture-heading">
-                <p class="project-kicker">System design</p>
-                <h4 id="seqcheck-architecture-title">SeqCheckFlow architecture</h4>
-                <p>The project has separate paths for file summaries, RNA-seq, and regional variant benchmarks. The single-file CLI does not automatically download, align, or call variants.</p>
-              </div>
-              <div class="seq-arch-lane">
-                <h5>01 · Single-file QC and summary</h5>
-                <div class="seq-arch-flow" aria-label="Local genomics file flows through format detection, validation, and format-specific analysis to a JSON and text report">
-                  <div class="seq-arch-node">Local FASTA / FASTQ / VCF / BAM / CRAM</div><span aria-hidden="true">→</span>
-                  <div class="seq-arch-node">Detect format<br>and validate</div><span aria-hidden="true">→</span>
-                  <div class="seq-arch-node">Format-specific<br>metrics and checks</div><span aria-hidden="true">→</span>
-                  <div class="seq-arch-node seq-arch-output">JSON + text reports</div>
-                </div>
-                <p class="seq-arch-note">NCBI download and remote BLAST are separate opt-in helpers.</p>
-              </div>
-              <div class="seq-arch-lane">
-                <h5>02 · Airway RNA-seq · Nextflow</h5>
-                <div class="seq-arch-flow" aria-label="ENA paired reads are verified, trimmed and quality checked with fastp, then quantified with Salmon using Ensembl references">
-                  <div class="seq-arch-node">ENA paired FASTQ<br>8 libraries</div><span aria-hidden="true">→</span>
-                  <div class="seq-arch-node">Verify size, MD5<br>and gzip</div><span aria-hidden="true">→</span>
-                  <div class="seq-arch-node">fastp<br>trim + read QC</div><span aria-hidden="true">→</span>
-                  <div class="seq-arch-node">Salmon<br>Ensembl 112</div>
-                </div>
-                <div class="seq-arch-branches">
-                  <div><strong>QC branch</strong><span>fastp + Salmon metrics → MultiQC report</span></div>
-                  <div><strong>Expression branch</strong><span>quant.sf → tximport → DESeq2 → tables + plots</span></div>
-                </div>
-              </div>
-              <div class="seq-arch-lane">
-                <h5>03 · HG002 regional variant benchmark</h5>
-                <div class="seq-arch-flow" aria-label="HG002 reads and reference enter staged Nextflow alignment and variant calling, then calls are evaluated against GIAB truth in confident regions">
-                  <div class="seq-arch-node">HG002 reads +<br>GRCh38 resources</div><span aria-hidden="true">→</span>
-                  <div class="seq-arch-node">Nextflow stages<br>BWA · samtools · GATK</div><span aria-hidden="true">→</span>
-                  <div class="seq-arch-node">Variant calls<br>and QC</div><span aria-hidden="true">→</span>
-                  <div class="seq-arch-node seq-arch-output">RTG vcfeval<br>GIAB truth + BED</div>
-                </div>
-                <p class="seq-arch-note">A separate benchmark command compares wrapper and direct-tool callsets on the same inputs.</p>
-              </div>
-            </section>
-          </div>
-        </article>
-
-        <!-- Alexandria – full width with RAG metrics -->
-        <article class="project-card featured reveal" data-roles="secondary-track ai-backend data-analytics" style="grid-template-columns: minmax(0,1fr); display: block;">
-          <p class="project-kicker">AI simulation platform · TypeScript backend · RAG pipeline</p>
+        <article class="project-card featured reveal" style="grid-column: 1 / -1; display: block;">
+          <p class="project-kicker">AI training platform · TypeScript backend · Retrieval augmented generation</p>
           <h3><i class="fas fa-user-doctor"></i> Alexandria Virtual Patient</h3>
           <div class="project-role">
             <span>Role: Backend / AI Systems Engineer</span>
-            <span>Stack: TypeScript, RAG, ChromaDB, Docker, Socket.IO, Deepgram STT</span>
-            <span>Focus: Real-time medical reasoning system with retrieval and evaluation methodology</span>
+            <span>Stack: TypeScript, ChromaDB, Docker, Socket.IO, Deepgram STT</span>
+            <span>Focus: Real-time EMS training simulation with retrieval and evaluation</span>
           </div>
-          <p class="project-core-claim">
-            End-to-end AI system for EMS training that simulates clinical reasoning, grounds responses in retrieved protocols, and evaluates trainee actions against rule-based medical criteria.
-          </p>
+          <p class="project-core-claim">Built an end-to-end simulation system that responds as a virtual patient, grounds answers in retrieved EMS protocols, and evaluates trainee actions against rule-based criteria.</p>
           <ul class="impact-list">
-            <li>Built the orchestrational RAG loop in TypeScript.</li>
-            <li>Used ChromaDB + multilingual-e5-large embeddings for 104 EMS queries.</li>
-            <li>Used Docker to containerize and deploy the RAG environment consistently across local and deployment workflows.</li>
-            <li>Delivered scenario debriefs after completion using Socket.IO and Deepgram speech-to-text.</li>
-            <li>Reduced hallucination risk through retrieval grounding and clinical-rule validation.</li>
-            <li><strong>Design tradeoff:</strong> higher recall at K=5 accepted lower precision, with confidence gating to filter weak context.</li>
+            <li>Built the TypeScript orchestration loop connecting scenario state, protocol retrieval, and response generation.</li>
+            <li>Evaluated retrieval on 104 EMS queries; multilingual-e5-large embeddings improved MRR@5 from about 0.64 to 0.81.</li>
+            <li>Used section-level chunking and confidence gating to balance useful recall with irrelevant context.</li>
+            <li>Connected Socket.IO interactions and Deepgram speech-to-text for real-time scenarios and post-scenario debriefs.</li>
+            <li>Containerized the retrieval environment with Docker for consistent local and deployment workflows.</li>
           </ul>
-          <div class="tag-row">
-            <span>TypeScript</span>
-            <span>RAG</span>
-            <span>ChromaDB</span>
-            <span>Docker</span>
-            <span>Socket.IO</span>
-            <span>LLM agents</span>
-            <span>multilingual-e5-large</span>
-          </div>
-          <figure class="project-visual">
-            <img src="alexandria-visual.png" alt="Alexandria Virtual Patient running EMS simulation interface with patient dialog and scenario selector">
-            <figcaption>Running EMS simulation interface with patient dialog; feedback is provided to the trainer during the scenario.</figcaption>
-          </figure>
-          <div class="project-links">
-            <a href="https://github.com/gculb" target="_blank" rel="noreferrer">GitHub profile</a>
-          </div>
-
+          <div class="tag-row"><span>TypeScript</span><span>RAG</span><span>ChromaDB</span><span>Docker</span><span>Socket.IO</span><span>Speech-to-text</span></div>
+          <figure class="project-visual"><img src="alexandria-visual.png" alt="Alexandria Virtual Patient EMS simulation interface"><figcaption>EMS simulation interface with patient dialog and scenario selection.</figcaption></figure>
           <div class="rag-section">
-            <div class="rag-header">
-              <p class="rag-title">RAG evaluation</p>
-              <p class="rag-subtitle">104 EMS queries · K=5 · retrieval-grounded responses</p>
-            </div>
-
+            <div class="rag-header"><p class="rag-title">Retrieval evaluation</p><p class="rag-subtitle">104 EMS queries · K=5</p></div>
             <div class="rag-kpi-grid">
-              <div class="rag-kpi-card pass-card">
-                <span class="kpi-label">MRR @K=5</span>
-                <strong>0.81</strong>
-                <p>Improved from ~0.64 after upgrading from MiniLM to multilingual-e5-large.</p>
-              </div>
-              <div class="rag-kpi-card pass-card">
-                <span class="kpi-label">Recall @K=5</span>
-                <strong>0.61</strong>
-                <p>Kept multi-step EMS workflows covered in retrieved context.</p>
-              </div>
-              <div class="rag-kpi-card warn-card">
-                <span class="kpi-label">Precision @K=5</span>
-                <strong>0.27</strong>
-                <p>Confidence gating filters low-relevance chunks before prompt construction.</p>
-              </div>
-              <div class="rag-kpi-card pass-card">
-                <span class="kpi-label">Top-K Accuracy</span>
-                <strong>0.55</strong>
-                <p>Section-level chunking preserves actionable protocol segments.</p>
-              </div>
-            </div>
-
-            <div class="rag-tabs" role="tablist" aria-label="Alexandria RAG tabs">
-              <button class="rag-tab rag-tab--active" type="button" data-target="rag-panel-overview" role="tab" aria-selected="true">Highlights</button>
-              <button class="rag-tab" type="button" data-target="rag-panel-architecture" role="tab" aria-selected="false">Architecture</button>
-            </div>
-
-            <div class="rag-panels">
-              <div id="rag-panel-overview" class="rag-panel rag-panel--active">
-                <p class="rag-summary">A retrieval-grounded EMS training loop that combines protocol retrieval with a rule-based evaluation gate to reduce hallucination risk and preserve safety-critical intent.</p>
-                <div class="rag-panel-notes">
-                  <span>Section-level chunking retained protocol flow while keeping retrieval concise.</span>
-                  <span>Multilingual-e5-large embeddings improved clinical terminology coverage and ranking quality.</span>
-                </div>
-              </div>
-
-              <div id="rag-panel-architecture" class="rag-panel">
-                <p class="arch-intro">Architecture compresses to a real-time pipeline where user actions flow from browser → Socket.IO → SimulationOrchestrator → RAG retrieval → grounded response synthesis.</p>
-                <div class="arch-flow">
-                  <h4>Core flow</h4>
-                  <ol class="arch-flow-steps">
-                    <li><strong>Trainee action</strong> captured via UI or speech intent.</li>
-                    <li><strong>Rule-based evaluation</strong> validates decisions before state changes.</li>
-                    <li><strong>State update</strong> adjusts vitals, symptoms, and scenario progress.</li>
-                    <li><strong>RAG response</strong> retrieves protocol context and generates grounded patient dialogue.</li>
-                    <li><strong>Scenario debrief</strong> delivers outcome and audit trail after the simulation concludes.</li>
-                  </ol>
-                </div>
-              </div>
+              <div class="rag-kpi-card pass-card"><span class="kpi-label">MRR @K=5</span><strong>0.81</strong><p>Up from about 0.64 after changing embedding models.</p></div>
+              <div class="rag-kpi-card pass-card"><span class="kpi-label">Recall @K=5</span><strong>0.61</strong><p>Measured coverage of relevant protocol content.</p></div>
+              <div class="rag-kpi-card warn-card"><span class="kpi-label">Precision @K=5</span><strong>0.27</strong><p>Motivated confidence gating before prompt construction.</p></div>
+              <div class="rag-kpi-card pass-card"><span class="kpi-label">Top-K accuracy</span><strong>0.55</strong><p>Evaluation informed chunking and ranking decisions.</p></div>
             </div>
           </div>
+          <div class="project-links"><a href="https://github.com/gculb" target="_blank" rel="noreferrer">GitHub profile</a></div>
         </article>
 
-        <!-- SignalProcessor -->
-        <article class="project-card featured signal-card reveal" data-roles="curiosity data-analytics">
+        <article class="project-card featured signal-card reveal">
           <div class="project-content">
-          <p class="project-kicker">Curiosity-driven scientific exploration · Signal processing</p>
+            <p class="project-kicker">Audio analysis workbench · Browser + Python API</p>
             <h3><i class="fas fa-wave-square"></i> SignalProcessor</h3>
-            <div class="project-role">
-              <span>Project type: Independent exploration</span>
-              <span>Stack: Python, NumPy, SciPy, FastAPI, scikit-learn, Web Audio API</span>
-              <span>Question: How much can simple DSP improve noisy speech, and what trade-offs appear in real-time processing?</span>
-            </div>
-            <p class="project-core-claim">
-              A hands-on investigation of noisy audio: inspect it, try filtering and denoising methods, compare the results, and see how much of the pipeline can fit on constrained hardware.
-            </p>
-            <div class="signal-study-notes">
-              <div><strong>Approach</strong><p>Used FFT and waveform views to inspect recordings, then explored filtering, denoising, smoothing, and gating in Python.</p></div>
-              <div><strong>Observation</strong><p>On the recorded speech sample used in the prototype, measured SNR moved from 1.8 dB before processing to 4.93 dB after processing. One real-time implementation measured 18 ms latency.</p></div>
-            </div>
+            <div class="project-role"><span>Stack: Python, NumPy, SciPy, FastAPI, scikit-learn, Web Audio API</span><span>Focus: Interactive signal analysis and audio processing experiments</span></div>
+            <p class="project-core-claim">A browser-based workbench for capturing audio, inspecting waveforms and spectra, and comparing filtering and denoising approaches.</p>
             <ul class="impact-list">
-              <li>Built a browser-based workbench for live microphone capture, waveform/spectrum inspection, and listening to processed audio.</li>
-              <li>Added a small-data classifier experiment with a review step for labeled and unlabeled WAV examples.</li>
-              <li>Kept the FastAPI processing and retraining endpoints as a way to compare the Python prototype with the browser-based workbench.</li>
-              <li><strong>Scope:</strong> these measurements are exploratory observations from prototype recordings, not a general benchmark of speech enhancement quality.</li>
+              <li>Built live microphone capture and waveform/spectrum inspection in the browser.</li>
+              <li>Connected a FastAPI service for processing and retraining experiments.</li>
+              <li>Explored FFT analysis, filtering, denoising, smoothing, and a small-data classifier workflow.</li>
+              <li>One prototype measurement showed 1.8 dB to 4.93 dB SNR and 18 ms latency; results are exploratory, sample-specific observations.</li>
             </ul>
-            <div class="tag-row">
-              <span>Python</span><span>Signal processing</span><span>FFT</span><span>FastAPI</span><span>scikit-learn</span><span>Web Audio API</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Gculb/SignalProcessor" target="_blank" rel="noreferrer">View repository</a>
-            </div>
+            <div class="tag-row"><span>Python</span><span>FastAPI</span><span>NumPy</span><span>SciPy</span><span>Web Audio API</span><span>scikit-learn</span></div>
+            <div class="project-links"><a href="https://github.com/Gculb/SignalProcessor" target="_blank" rel="noreferrer">View repository</a></div>
           </div>
-          <div class="signal-visual" aria-hidden="true">
-            <div class="scope-grid"></div>
-            <svg viewBox="0 0 360 220" role="img" aria-label="Signal waveform visualization">
-              <path class="wave raw" d="M0 116 C18 70 28 162 44 98 C62 34 82 180 104 114 C126 48 143 160 166 95 C188 32 204 176 226 122 C248 62 268 144 288 92 C310 40 332 164 360 106"/>
-              <path class="wave clean" d="M0 118 C28 92 48 93 72 113 C98 136 126 137 152 111 C180 82 208 84 236 112 C264 139 292 137 318 113 C338 95 350 96 360 104"/>
-            </svg>
-            <div class="signal-readouts">
-              <span>SNR 1.8 → 4.93 dB</span><span>Latency 18 ms</span><span>8-bit MCU</span>
-            </div>
-          </div>
+          <div class="signal-visual" aria-hidden="true"><div class="scope-grid"></div><svg viewBox="0 0 360 220"><path class="wave raw" d="M0 116 C18 70 28 162 44 98 C62 34 82 180 104 114 C126 48 143 160 166 95 C188 32 204 176 226 122 C248 62 268 144 288 92 C310 40 332 164 360 106"/><path class="wave clean" d="M0 118 C28 92 48 93 72 113 C98 136 126 137 152 111 C180 82 208 84 236 112 C264 139 292 137 318 113 C338 95 350 96 360 104"/></svg><div class="signal-readouts"><span>SNR 1.8 → 4.93 dB</span><span>Latency 18 ms</span><span>Prototype results</span></div></div>
         </article>
 
-        <!-- BiochemReact -->
-        <article class="project-card reveal" data-roles="target bioinformatics ai-backend secondary-track">
-          <p class="project-kicker">Live web platform · React + Three.js</p>
-          <h3><i class="fas fa-dna"></i> BiochemReact</h3>
-          <div class="project-role">
-            <span>Role: Scientific Frontend Engineer</span>
-            <span>Stack: React, Three.js, Chart.js, KaTeX, AlphaFold API</span>
-            <span>Focus: Interactive biochemistry education and molecular visualization</span>
-          </div>
-          <p class="project-core-claim">
-            Interactive biochemistry learning platform bringing static textbook concepts to life with 3D molecules and live simulations.
-          </p>
-          <p>Interactive biochemistry learning app with 3D molecular visualization, AlphaFold structure integration, enzyme kinetics simulation, KaTeX equations, and a practice problem bank.</p>
-          <div class="tag-row"><span>React 19</span><span>Three.js</span><span>Chart.js</span><span>AlphaFold API</span><span>Bioinformatics</span></div>
-          <div class="project-links">
-            <a href="https://gculb.github.io/BiochemReact" target="_blank" rel="noreferrer">Live demo</a>
-            <a href="https://github.com/Gculb/BiochemReact" target="_blank" rel="noreferrer">Source</a>
-          </div>
+        <article class="project-card reveal">
+          <p class="project-kicker">Interactive web application · Scientific visualization</p>
+          <h3><i class="fas fa-cubes"></i> BiochemReact</h3>
+          <div class="project-role"><span>Stack: React, Three.js, Chart.js, KaTeX</span><span>Focus: Interactive learning and 3D visualization</span></div>
+          <p class="project-core-claim">An interactive learning platform that combines 3D molecular structures with simulations and guided practice.</p>
+          <ul class="impact-list"><li>Integrated 3D molecular visualization with Three.js.</li><li>Added enzyme kinetics simulations, rendered equations, and a practice problem bank.</li><li>Connected protein structure data through the AlphaFold API.</li></ul>
+          <div class="tag-row"><span>React</span><span>Three.js</span><span>Chart.js</span><span>APIs</span></div>
+          <div class="project-links"><a href="https://gculb.github.io/BiochemReact" target="_blank" rel="noreferrer">Live demo</a><a href="https://github.com/Gculb/BiochemReact" target="_blank" rel="noreferrer">Source</a></div>
         </article>
 
-        <!-- Protein Classification -->
-        <article class="project-card reveal" data-roles="target bioinformatics data-analytics">
-          <p class="project-kicker">Bioinformatics ML · Comparative study</p>
-          <h3><i class="fas fa-brain"></i> Protein Classification</h3>
-          <div class="project-role">
-            <span>Role: Bioinformatics / ML Engineer</span>
-            <span>Stack: Python, Pandas, scikit-learn, Jupyter</span>
-            <span>Focus: Reproducible model comparison for biological sequence classification</span>
-          </div>
-          <p class="project-core-claim">
-            Rigorous six-algorithm comparison on protein sequences using consistent evaluation methodology.
-            Built to test which ML approach generalizes best on bioinformatics classification tasks.
-          </p>
-          <p>Supervised ML comparison across six algorithms on a protein sequence dataset, using consistent scikit-learn pipelines for preprocessing, training, and model evaluation.</p>
-          <div class="tag-row"><span>Python</span><span>scikit-learn</span><span>Pandas</span><span>Jupyter</span></div>
-          <div class="project-links">
-            <a href="https://github.com/Gculb/Protein-Sequence-Project" target="_blank" rel="noreferrer">View repository</a>
-          </div>
-        </article>
-
-        <!-- Regional Health Analysis – full width with findings -->
-        <article class="project-card featured reveal" data-roles="secondary-track data-analytics" style="grid-template-columns: minmax(0,1fr); display: block;">
-          <p class="project-kicker">Public health data · Virginia & Roanoke City (2016–2023)</p>
+        <article class="project-card reveal">
+          <p class="project-kicker">Data engineering · Analytics</p>
           <h3><i class="fas fa-chart-line"></i> Regional Health Analysis</h3>
-          <div class="project-role">
-            <span>Role: Data / Analytics Engineer</span>
-            <span>Stack: Python, Pandas, statistical analysis, dashboarding</span>
-            <span>Focus: ETL-style data cleaning, age-adjusted rates, trend analysis, and public-health reporting</span>
-          </div>
-          <p class="project-core-claim">
-            Evidence-based epidemiological analysis surfacing structural health disparities using age-adjusted rates and longitudinal trend data.
-            Built to make invisible inequity visible through rigorous statistical methodology.
-          </p>
-          <p>
-            Epidemiological analysis of chronic disease hospitalization data across Virginia and the Roanoke City
-            Health District, using age-adjusted rates, distribution comparisons, and longitudinal trend analysis
-            to surface structural health disparities across six major chronic conditions.
-          </p>
-          <ul class="impact-list">
-            <li>Analyzed CVD, diabetes, COPD, asthma, hypertension, and CKD hospitalization rates from the Virginia Department of Health dataset (2016–2023).</li>
-            <li>Applied age-adjusted rate normalization to enable valid cross-region comparisons.</li>
-            <li>Built an interactive dashboard to visualize trends and regional disparities over time.</li>
-          </ul>
-          <div class="tag-row">
-            <span>Python</span><span>Pandas</span><span>Statistics</span><span>Public health</span><span>VDH data</span><span>Age-adjusted rates</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/Gculb/Regional-Health-Analysis" target="_blank" rel="noreferrer">View repository</a>
-            <a href="https://claude.ai/public/artifacts/3ce0ebc4-5a9b-4c88-a9a6-ed498105814d" target="_blank" rel="noreferrer">Interactive dashboard</a>
-          </div>
-
-          <!-- Key Findings Block -->
-          <div class="rag-section">
-            <div class="rag-header">
-              <p class="rag-title">Key findings</p>
-              <p class="rag-subtitle">Virginia statewide vs. Roanoke City Health District &nbsp;·&nbsp; 2016–2023 &nbsp;·&nbsp; VDH chronic disease hospitalization data</p>
-            </div>
-
-            <!-- Stat callouts -->
-            <div class="health-stats">
-              <div class="health-stat">
-                <span class="health-stat-value">#1</span>
-                <span class="health-stat-label">CVD & hypertension — leading causes of hospitalization in both regions</span>
-              </div>
-              <div class="health-stat">
-                <span class="health-stat-value">&gt; VA avg</span>
-                <span class="health-stat-label">Roanoke City age-adjusted rates across most chronic conditions</span>
-              </div>
-              <div class="health-stat">
-                <span class="health-stat-value">2016–23</span>
-                <span class="health-stat-label">Persistent gap — no closure in disparity despite post-2019 rate decline</span>
-              </div>
-              <div class="health-stat">
-                <span class="health-stat-value">6</span>
-                <span class="health-stat-label">Chronic conditions analyzed: CVD, diabetes, COPD, asthma, hypertension, CKD</span>
-              </div>
-            </div>
-
-            <div class="rag-layout" style="margin-top: 1.25rem;">
-              <div class="rag-insights">
-                <div class="insight-card warn-card">
-                  <p class="insight-metric">Persistent regional disparity across all 8 years</p>
-                  <p class="insight-body">
-                    Roanoke City consistently showed <strong>higher age-adjusted hospitalization rates</strong> than Virginia statewide for most chronic conditions from 2016 through 2023. Despite a decline after 2019, the city never closed the gap — indicating structural rather than incidental inequity.
-                  </p>
-                </div>
-                <div class="insight-card warn-card">
-                  <p class="insight-metric">CVD and hypertension dominate both regions</p>
-                  <p class="insight-body">
-                    Cardiovascular disease and hypertension represent the <strong>highest hospitalization burden</strong> in both Virginia and Roanoke City. Diabetes and high blood cholesterol consistently rank among the top contributors — forming a cluster of interrelated metabolic conditions.
-                  </p>
-                </div>
-              </div>
-              <div class="rag-insights">
-                <div class="insight-card tradeoff-card">
-                  <p class="insight-metric">Greater variability in Roanoke signals instability</p>
-                  <p class="insight-body">
-                    Box-and-whisker distributions show <strong>wider spread in Roanoke City</strong> compared to the more stable statewide average. Higher variability suggests a less predictable hospitalization burden — consistent with populations at elevated risk for preventable admissions.
-                  </p>
-                </div>
-                <div class="insight-card pass-card">
-                  <p class="insight-metric">Age-adjusted rates enable fair regional comparison</p>
-                  <p class="insight-body">
-                    Raw hospitalization counts alone are misleading because <strong>hospitalization risk scales with age</strong>. This analysis used age-adjusted rates per 100,000 to normalize for demographic differences, making Roanoke–Virginia comparisons methodologically valid rather than superficial.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div class="project-role"><span>Stack: Python, Pandas, statistics, dashboarding</span><span>Focus: Data cleaning, normalization, and time-series analysis</span></div>
+          <p class="project-core-claim">A reproducible analysis of Virginia public-health data from 2016–2023, with an interactive dashboard for regional trends.</p>
+          <ul class="impact-list"><li>Cleaned and compared chronic disease hospitalization data across six conditions.</li><li>Applied age-adjusted rates for more meaningful regional comparisons.</li><li>Built an interactive dashboard to explore trends and disparities.</li></ul>
+          <div class="tag-row"><span>Python</span><span>Pandas</span><span>Data analysis</span><span>Dashboard</span></div>
+          <div class="project-links"><a href="https://github.com/Gculb/Regional-Health-Analysis" target="_blank" rel="noreferrer">Repository</a><a href="https://claude.ai/public/artifacts/3ce0ebc4-5a9b-4c88-a9a6-ed498105814d" target="_blank" rel="noreferrer">Dashboard</a></div>
         </article>
-
-        <!-- Molecular Builder -->
-        <article class="project-card reveal" data-roles="target bioinformatics ai-backend secondary-track">
-          <p class="project-kicker">Computational chemistry</p>
-          <h3><i class="fas fa-atom"></i> Molecular Builder</h3>
-          <div class="project-role">
-            <span>Role: Computational Science Tooling Developer</span>
-            <span>Stack: JavaScript, browser UI, 3D visualization</span>
-            <span>Focus: Chemistry interaction model and molecule-building interface</span>
-          </div>
-          <p class="project-core-claim">
-            Interactive organic chemistry toolkit: sketch molecules, view 3D structures, calculate properties, and explore bonding.
-          </p>
-          <p>Browser-based tool for constructing and visualizing molecular structures interactively, connecting JavaScript UI work with computational chemistry concepts.</p>
-          <div class="tag-row"><span>JavaScript</span><span>3D visualization</span><span>Chemistry</span></div>
-          <div class="project-links">
-            <a href="https://github.com/Gculb/molecular_builder" target="_blank" rel="noreferrer">View repository</a>
-          </div>
-        </article>
-
       </div>
     </section>
 
     <section class="section skills-section" id="skills">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Skills</p>
-        <h2>Scientific computing with full-stack engineering depth.</h2>
-      </div>
+      <div class="section-heading reveal"><p class="eyebrow">Toolkit</p><h2>Engineering across the stack.</h2></div>
       <div class="skills-grid reveal">
-        <div><h3>Computational Biology & Chemistry</h3><p>Bioinformatics, sequence analysis, molecular visualization, computational chemistry, statistical analysis</p></div>
-        <div><h3>Scientific Development</h3><p>Python, R, scientific workflows, data analysis, visualization, reproducible pipelines</p></div>
-        <div><h3>AI Engineering & Full Stack</h3><p>TypeScript, React, Node.js, REST APIs, RAG, embeddings, ChromaDB, Docker</p></div>
-        <div><h3>Signal Processing</h3><p>Python audio analysis, FFT, filtering, denoising, and exploratory classification</p></div>
+        <div><h3>Languages & frameworks</h3><p>TypeScript, JavaScript, Python, React, Node.js, FastAPI</p></div>
+        <div><h3>AI & data</h3><p>Retrieval augmented generation, embeddings, ChromaDB, evaluation, Pandas, scikit-learn</p></div>
+        <div><h3>Infrastructure & APIs</h3><p>Docker, REST APIs, Socket.IO, external API integration, reproducible workflows</p></div>
+        <div><h3>Interactive applications</h3><p>Three.js, Web Audio API, data visualization, real-time interfaces</p></div>
       </div>
     </section>
 
-    <section class="section education-section" id="education">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Education</p>
-        <h2>Computer science and biochemistry.</h2>
-      </div>
+    <section class="section intro-section" id="scientific-applications">
+      <div class="section-heading reveal"><p class="eyebrow">Scientific applications</p><h2>Engineering for biology and chemistry.</h2></div>
+      <div class="intro-grid"><p class="lead reveal">My software work also includes tools and analysis for biological, biochemical, and chemical problems.</p><div class="proof-list reveal"><div><span>Biology & chemistry</span>Bioinformatics workflows, molecular visualization, and computational chemistry.</div><div><span>Scientific data</span>Reproducible analysis, sequence workflows, and interactive scientific visualization.</div></div></div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="section-heading reveal"><p class="eyebrow">Education</p><h2>Computer science and biochemistry.</h2></div>
       <div class="education-grid reveal">
-        <div class="education-card">
-          <span>2024-2026</span>
-          <h3>M.Eng Computer Science and Applications</h3>
-          <p>Virginia Tech | Blacksburg, VA</p>
-        </div>
-        <div class="education-card">
-          <span>2016-2021</span>
-          <h3>B.S. Biochemistry</h3>
-          <p>Virginia Tech | Blacksburg, VA</p>
-          <p>Scientific foundation for biological data, molecular systems, and computational biochemistry.</p>
-        </div> 
+        <div class="education-card"><span>2024–2026</span><h3>M.Eng Computer Science and Applications</h3><p>Virginia Tech · Blacksburg, VA</p></div>
+        <div class="education-card"><span>2016–2021</span><h3>B.S. Biochemistry</h3><p>Virginia Tech · Blacksburg, VA</p></div>
       </div>
     </section>
 
     <section class="section contact-section" id="contact">
-      <div class="contact-copy reveal">
-        <p class="eyebrow">Contact</p>
-        <h2>Seeking computational biology, biochemistry, and chemistry roles.</h2>
-        <p>My primary focus is scientific work across biology and chemistry. I also bring AI engineering, scientific development, and full-stack experience to teams building tools for research and discovery.</p>
-        <p class="contact-reach">Reach out by email or LinkedIn about scientific roles and cross-disciplinary engineering opportunities.</p>
-      </div>
+      <div class="contact-copy reveal"><p class="eyebrow">Contact</p><h2>Let’s build something useful.</h2><p>I’m interested in software engineering, AI and backend systems, and full-stack roles where I can build and evaluate products end to end.</p><p class="contact-reach">Reach out about software, AI, or data engineering opportunities.</p></div>
       <div class="contact-links reveal">
-        <a href="mailto:grantc24@vt.edu" aria-label="Send email"><span>Email</span>grantc24@vt.edu</a>
-        <a href="https://github.com/gculb" target="_blank" rel="noreferrer" aria-label="GitHub profile"><span>GitHub</span>github.com/gculb</a>
-        <a href="https://www.linkedin.com/in/grant-c-017666197/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><span>LinkedIn</span>linkedin.com/in/grant-c-017666197/</a>
-        <a href="https://gculb.github.io/BiochemReact" target="_blank" rel="noreferrer" aria-label="BiochemReact live demo"><span>Live Demo</span>BiochemReact</a>
-        <a href="https://github.com/Gculb/SignalProcessor" target="_blank" rel="noreferrer" aria-label="SignalProcessor repository"><span>Signal Processing</span>SignalProcessor</a>
+        <a href="mailto:grantc24@vt.edu"><span>Email</span>grantc24@vt.edu</a>
+        <a href="https://github.com/gculb" target="_blank" rel="noreferrer"><span>GitHub</span>github.com/gculb</a>
+        <a href="https://www.linkedin.com/in/grant-c-017666197/" target="_blank" rel="noreferrer"><span>LinkedIn</span>linkedin.com/in/grant-c-017666197/</a>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <span>Grant Culbertson</span>
-    <span>Computational biology | Biochemistry | Chemistry | Scientific software | Signal processing</span>
-  </footer>
-
+  <footer class="site-footer"><span>Grant Culbertson</span><span>Software engineering · AI systems · Full stack</span></footer>
   <script src="script.js"></script>
-  <script>
-  document.querySelectorAll("[data-filter-link]").forEach(link => {
-    link.addEventListener("click", () => {
-      const filter = link.dataset.filterLink;
-      const chip = document.querySelector(`.filter-chip[data-filter="${filter}"]`);
-      if (chip) {
-        setTimeout(() => chip.click(), 100);
-      }
-    });
-  });
-  </script>
-
 </body>
 </html>
