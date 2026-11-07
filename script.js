@@ -127,6 +127,12 @@ function setProjectFilter(filter) {
     const visible = filter === "all" || roles.includes(filter);
     card.classList.toggle("project-card--hidden", !visible);
   });
+  const scientificSection = document.querySelector("#scientific-work");
+  if (scientificSection) {
+    const hasVisibleScientificProject = Array.from(scientificSection.querySelectorAll(".project-card[data-roles]"))
+      .some(card => !card.classList.contains("project-card--hidden"));
+    scientificSection.hidden = !hasVisibleScientificProject;
+  }
 }
 
 document.querySelectorAll(".filter-chip").forEach(chip => {

@@ -57,73 +57,258 @@
 
     <section class="section" id="projects">
       <div class="section-heading reveal"><p class="eyebrow">Selected work</p><h2>Software built to solve real problems.</h2></div>
-      <div class="project-grid">
-        <article class="project-card featured reveal" style="grid-column: 1 / -1; display: block;">
-          <p class="project-kicker">AI training platform · TypeScript backend · Retrieval augmented generation</p>
+      <div class="project-filters reveal" aria-label="Filter projects by area">
+        <button class="filter-chip filter-chip--active" type="button" data-filter="all" aria-pressed="true">All Projects</button>
+        <button class="filter-chip" type="button" data-filter="ai-backend" aria-pressed="false">AI / Backend</button>
+        <button class="filter-chip" type="button" data-filter="interactive" aria-pressed="false">Interactive Apps</button>
+        <button class="filter-chip" type="button" data-filter="data-analytics" aria-pressed="false">Data / Analytics</button>
+        <button class="filter-chip" type="button" data-filter="scientific-software" aria-pressed="false">Scientific Computing</button>
+        <button class="filter-chip" type="button" data-filter="signal-processing" aria-pressed="false">Signal Processing</button>
+      </div>      <div class="project-grid">
+        <article class="project-card featured reveal" data-roles="ai-backend data-analytics" style="grid-template-columns: minmax(0,1fr); display: block;">
+          <p class="project-kicker">AI simulation platform · TypeScript backend · RAG pipeline</p>
           <h3><i class="fas fa-user-doctor"></i> Alexandria Virtual Patient</h3>
           <div class="project-role">
             <span>Role: Backend / AI Systems Engineer</span>
-            <span>Stack: TypeScript, ChromaDB, Docker, Socket.IO, Deepgram STT</span>
-            <span>Focus: Real-time EMS training simulation with retrieval and evaluation</span>
+            <span>Stack: TypeScript, RAG, ChromaDB, Docker, Socket.IO, Deepgram STT</span>
+            <span>Focus: Real-time medical reasoning system with retrieval and evaluation methodology</span>
           </div>
-          <p class="project-core-claim">Built an end-to-end simulation system that responds as a virtual patient, grounds answers in retrieved EMS protocols, and evaluates trainee actions against rule-based criteria.</p>
+          <p class="project-core-claim">
+            End-to-end AI system for EMS training that simulates clinical reasoning, grounds responses in retrieved protocols, and evaluates trainee actions against rule-based medical criteria.
+          </p>
           <ul class="impact-list">
-            <li>Built the TypeScript orchestration loop connecting scenario state, protocol retrieval, and response generation.</li>
-            <li>Evaluated retrieval on 104 EMS queries; multilingual-e5-large embeddings improved MRR@5 from about 0.64 to 0.81.</li>
-            <li>Used section-level chunking and confidence gating to balance useful recall with irrelevant context.</li>
-            <li>Connected Socket.IO interactions and Deepgram speech-to-text for real-time scenarios and post-scenario debriefs.</li>
-            <li>Containerized the retrieval environment with Docker for consistent local and deployment workflows.</li>
+            <li>Built the orchestrational RAG loop in TypeScript.</li>
+            <li>Used ChromaDB + multilingual-e5-large embeddings for 104 EMS queries.</li>
+            <li>Used Docker to containerize and deploy the RAG environment consistently across local and deployment workflows.</li>
+            <li>Delivered scenario debriefs after completion using Socket.IO and Deepgram speech-to-text.</li>
+            <li>Reduced hallucination risk through retrieval grounding and clinical-rule validation.</li>
+            <li><strong>Design tradeoff:</strong> higher recall at K=5 accepted lower precision, with confidence gating to filter weak context.</li>
           </ul>
-          <div class="tag-row"><span>TypeScript</span><span>RAG</span><span>ChromaDB</span><span>Docker</span><span>Socket.IO</span><span>Speech-to-text</span></div>
-          <figure class="project-visual"><img src="alexandria-visual.png" alt="Alexandria Virtual Patient EMS simulation interface"><figcaption>EMS simulation interface with patient dialog and scenario selection.</figcaption></figure>
+          <div class="tag-row">
+            <span>TypeScript</span>
+            <span>RAG</span>
+            <span>ChromaDB</span>
+            <span>Docker</span>
+            <span>Socket.IO</span>
+            <span>LLM agents</span>
+            <span>multilingual-e5-large</span>
+          </div>
+          <figure class="project-visual">
+            <img src="alexandria-visual.png" alt="Alexandria Virtual Patient running EMS simulation interface with patient dialog and scenario selector">
+            <figcaption>Running EMS simulation interface with patient dialog; feedback is provided to the trainer during the scenario.</figcaption>
+          </figure>
+          <div class="project-links">
+            <a href="https://github.com/gculb" target="_blank" rel="noreferrer">GitHub profile</a>
+          </div>
+
           <div class="rag-section">
-            <div class="rag-header"><p class="rag-title">Retrieval evaluation</p><p class="rag-subtitle">104 EMS queries · K=5</p></div>
+            <div class="rag-header">
+              <p class="rag-title">RAG evaluation</p>
+              <p class="rag-subtitle">104 EMS queries · K=5 · retrieval-grounded responses</p>
+            </div>
+
             <div class="rag-kpi-grid">
-              <div class="rag-kpi-card pass-card"><span class="kpi-label">MRR @K=5</span><strong>0.81</strong><p>Up from about 0.64 after changing embedding models.</p></div>
-              <div class="rag-kpi-card pass-card"><span class="kpi-label">Recall @K=5</span><strong>0.61</strong><p>Measured coverage of relevant protocol content.</p></div>
-              <div class="rag-kpi-card warn-card"><span class="kpi-label">Precision @K=5</span><strong>0.27</strong><p>Motivated confidence gating before prompt construction.</p></div>
-              <div class="rag-kpi-card pass-card"><span class="kpi-label">Top-K accuracy</span><strong>0.55</strong><p>Evaluation informed chunking and ranking decisions.</p></div>
+              <div class="rag-kpi-card pass-card">
+                <span class="kpi-label">MRR @K=5</span>
+                <strong>0.81</strong>
+                <p>Improved from ~0.64 after upgrading from MiniLM to multilingual-e5-large.</p>
+              </div>
+              <div class="rag-kpi-card pass-card">
+                <span class="kpi-label">Recall @K=5</span>
+                <strong>0.61</strong>
+                <p>Kept multi-step EMS workflows covered in retrieved context.</p>
+              </div>
+              <div class="rag-kpi-card warn-card">
+                <span class="kpi-label">Precision @K=5</span>
+                <strong>0.27</strong>
+                <p>Confidence gating filters low-relevance chunks before prompt construction.</p>
+              </div>
+              <div class="rag-kpi-card pass-card">
+                <span class="kpi-label">Top-K Accuracy</span>
+                <strong>0.55</strong>
+                <p>Section-level chunking preserves actionable protocol segments.</p>
+              </div>
+            </div>
+
+            <div class="rag-tabs" role="tablist" aria-label="Alexandria RAG tabs">
+              <button class="rag-tab rag-tab--active" type="button" data-target="rag-panel-overview" role="tab" aria-selected="true">Highlights</button>
+              <button class="rag-tab" type="button" data-target="rag-panel-architecture" role="tab" aria-selected="false">Architecture</button>
+            </div>
+
+            <div class="rag-panels">
+              <div id="rag-panel-overview" class="rag-panel rag-panel--active">
+                <p class="rag-summary">A retrieval-grounded EMS training loop that combines protocol retrieval with a rule-based evaluation gate to reduce hallucination risk and preserve safety-critical intent.</p>
+                <div class="rag-panel-notes">
+                  <span>Section-level chunking retained protocol flow while keeping retrieval concise.</span>
+                  <span>Multilingual-e5-large embeddings improved clinical terminology coverage and ranking quality.</span>
+                </div>
+              </div>
+
+              <div id="rag-panel-architecture" class="rag-panel">
+                <p class="arch-intro">Architecture compresses to a real-time pipeline where user actions flow from browser → Socket.IO → SimulationOrchestrator → RAG retrieval → grounded response synthesis.</p>
+                <div class="arch-flow">
+                  <h4>Core flow</h4>
+                  <ol class="arch-flow-steps">
+                    <li><strong>Trainee action</strong> captured via UI or speech intent.</li>
+                    <li><strong>Rule-based evaluation</strong> validates decisions before state changes.</li>
+                    <li><strong>State update</strong> adjusts vitals, symptoms, and scenario progress.</li>
+                    <li><strong>RAG response</strong> retrieves protocol context and generates grounded patient dialogue.</li>
+                    <li><strong>Scenario debrief</strong> delivers outcome and audit trail after the simulation concludes.</li>
+                  </ol>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="project-links"><a href="https://github.com/gculb" target="_blank" rel="noreferrer">GitHub profile</a></div>
         </article>
 
-        <article class="project-card featured signal-card reveal">
+        <article class="project-card featured signal-card reveal" data-roles="interactive data-analytics signal-processing">
           <div class="project-content">
-            <p class="project-kicker">Audio analysis workbench · Browser + Python API</p>
+          <p class="project-kicker">Curiosity-driven scientific exploration · Signal processing</p>
             <h3><i class="fas fa-wave-square"></i> SignalProcessor</h3>
-            <div class="project-role"><span>Stack: Python, NumPy, SciPy, FastAPI, scikit-learn, Web Audio API</span><span>Focus: Interactive signal analysis and audio processing experiments</span></div>
-            <p class="project-core-claim">A browser-based workbench for capturing audio, inspecting waveforms and spectra, and comparing filtering and denoising approaches.</p>
+            <div class="project-role">
+              <span>Project type: Independent exploration</span>
+              <span>Stack: Python, NumPy, SciPy, FastAPI, scikit-learn, Web Audio API</span>
+              <span>Question: How much can simple DSP improve noisy speech, and what trade-offs appear in real-time processing?</span>
+            </div>
+            <p class="project-core-claim">
+              A hands-on investigation of noisy audio: inspect it, try filtering and denoising methods, compare the results, and see how much of the pipeline can fit on constrained hardware.
+            </p>
+            <div class="signal-study-notes">
+              <div><strong>Approach</strong><p>Used FFT and waveform views to inspect recordings, then explored filtering, denoising, smoothing, and gating in Python.</p></div>
+              <div><strong>Observation</strong><p>On the recorded speech sample used in the prototype, measured SNR moved from 1.8 dB before processing to 4.93 dB after processing. One real-time implementation measured 18 ms latency.</p></div>
+            </div>
             <ul class="impact-list">
-              <li>Built live microphone capture and waveform/spectrum inspection in the browser.</li>
-              <li>Connected a FastAPI service for processing and retraining experiments.</li>
-              <li>Explored FFT analysis, filtering, denoising, smoothing, and a small-data classifier workflow.</li>
-              <li>One prototype measurement showed 1.8 dB to 4.93 dB SNR and 18 ms latency; results are exploratory, sample-specific observations.</li>
+              <li>Built a browser-based workbench for live microphone capture, waveform/spectrum inspection, and listening to processed audio.</li>
+              <li>Added a small-data classifier experiment with a review step for labeled and unlabeled WAV examples.</li>
+              <li>Kept the FastAPI processing and retraining endpoints as a way to compare the Python prototype with the browser-based workbench.</li>
+              <li><strong>Scope:</strong> these measurements are exploratory observations from prototype recordings, not a general benchmark of speech enhancement quality.</li>
             </ul>
-            <div class="tag-row"><span>Python</span><span>FastAPI</span><span>NumPy</span><span>SciPy</span><span>Web Audio API</span><span>scikit-learn</span></div>
-            <div class="project-links"><a href="https://github.com/Gculb/SignalProcessor" target="_blank" rel="noreferrer">View repository</a></div>
+            <div class="tag-row">
+              <span>Python</span><span>Signal processing</span><span>FFT</span><span>FastAPI</span><span>scikit-learn</span><span>Web Audio API</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Gculb/SignalProcessor" target="_blank" rel="noreferrer">View repository</a>
+            </div>
           </div>
-          <div class="signal-visual" aria-hidden="true"><div class="scope-grid"></div><svg viewBox="0 0 360 220"><path class="wave raw" d="M0 116 C18 70 28 162 44 98 C62 34 82 180 104 114 C126 48 143 160 166 95 C188 32 204 176 226 122 C248 62 268 144 288 92 C310 40 332 164 360 106"/><path class="wave clean" d="M0 118 C28 92 48 93 72 113 C98 136 126 137 152 111 C180 82 208 84 236 112 C264 139 292 137 318 113 C338 95 350 96 360 104"/></svg><div class="signal-readouts"><span>SNR 1.8 → 4.93 dB</span><span>Latency 18 ms</span><span>Prototype results</span></div></div>
+          <div class="signal-visual" aria-hidden="true">
+            <div class="scope-grid"></div>
+            <svg viewBox="0 0 360 220" role="img" aria-label="Signal waveform visualization">
+              <path class="wave raw" d="M0 116 C18 70 28 162 44 98 C62 34 82 180 104 114 C126 48 143 160 166 95 C188 32 204 176 226 122 C248 62 268 144 288 92 C310 40 332 164 360 106"/>
+              <path class="wave clean" d="M0 118 C28 92 48 93 72 113 C98 136 126 137 152 111 C180 82 208 84 236 112 C264 139 292 137 318 113 C338 95 350 96 360 104"/>
+            </svg>
+            <div class="signal-readouts">
+              <span>SNR 1.8 → 4.93 dB</span><span>Latency 18 ms</span><span>8-bit MCU</span>
+            </div>
+          </div>
         </article>
 
-        <article class="project-card reveal">
-          <p class="project-kicker">Interactive web application · Scientific visualization</p>
-          <h3><i class="fas fa-cubes"></i> BiochemReact</h3>
-          <div class="project-role"><span>Stack: React, Three.js, Chart.js, KaTeX</span><span>Focus: Interactive learning and 3D visualization</span></div>
-          <p class="project-core-claim">An interactive learning platform that combines 3D molecular structures with simulations and guided practice.</p>
-          <ul class="impact-list"><li>Integrated 3D molecular visualization with Three.js.</li><li>Added enzyme kinetics simulations, rendered equations, and a practice problem bank.</li><li>Connected protein structure data through the AlphaFold API.</li></ul>
-          <div class="tag-row"><span>React</span><span>Three.js</span><span>Chart.js</span><span>APIs</span></div>
-          <div class="project-links"><a href="https://gculb.github.io/BiochemReact" target="_blank" rel="noreferrer">Live demo</a><a href="https://github.com/Gculb/BiochemReact" target="_blank" rel="noreferrer">Source</a></div>
+        <article class="project-card reveal" data-roles="interactive scientific-software">
+          <p class="project-kicker">Live web platform · React + Three.js</p>
+          <h3><i class="fas fa-dna"></i> BiochemReact</h3>
+          <div class="project-role">
+            <span>Role: Scientific Frontend Engineer</span>
+            <span>Stack: React, Three.js, Chart.js, KaTeX, AlphaFold API</span>
+            <span>Focus: Interactive biochemistry education and molecular visualization</span>
+          </div>
+          <p class="project-core-claim">
+            Interactive biochemistry learning platform bringing static textbook concepts to life with 3D molecules and live simulations.
+          </p>
+          <p>Interactive biochemistry learning app with 3D molecular visualization, AlphaFold structure integration, enzyme kinetics simulation, KaTeX equations, and a practice problem bank.</p>
+          <div class="tag-row"><span>React 19</span><span>Three.js</span><span>Chart.js</span><span>AlphaFold API</span><span>Bioinformatics</span></div>
+          <div class="project-links">
+            <a href="https://gculb.github.io/BiochemReact" target="_blank" rel="noreferrer">Live demo</a>
+            <a href="https://github.com/Gculb/BiochemReact" target="_blank" rel="noreferrer">Source</a>
+          </div>
         </article>
 
-        <article class="project-card reveal">
-          <p class="project-kicker">Data engineering · Analytics</p>
+        <article class="project-card featured reveal" data-roles="data-analytics scientific-software" style="grid-template-columns: minmax(0,1fr); display: block;">
+          <p class="project-kicker">Public health data · Virginia & Roanoke City (2016–2023)</p>
           <h3><i class="fas fa-chart-line"></i> Regional Health Analysis</h3>
-          <div class="project-role"><span>Stack: Python, Pandas, statistics, dashboarding</span><span>Focus: Data cleaning, normalization, and time-series analysis</span></div>
-          <p class="project-core-claim">A reproducible analysis of Virginia public-health data from 2016–2023, with an interactive dashboard for regional trends.</p>
-          <ul class="impact-list"><li>Cleaned and compared chronic disease hospitalization data across six conditions.</li><li>Applied age-adjusted rates for more meaningful regional comparisons.</li><li>Built an interactive dashboard to explore trends and disparities.</li></ul>
-          <div class="tag-row"><span>Python</span><span>Pandas</span><span>Data analysis</span><span>Dashboard</span></div>
-          <div class="project-links"><a href="https://github.com/Gculb/Regional-Health-Analysis" target="_blank" rel="noreferrer">Repository</a><a href="https://claude.ai/public/artifacts/3ce0ebc4-5a9b-4c88-a9a6-ed498105814d" target="_blank" rel="noreferrer">Dashboard</a></div>
+          <div class="project-role">
+            <span>Role: Data / Analytics Engineer</span>
+            <span>Stack: Python, Pandas, statistical analysis, dashboarding</span>
+            <span>Focus: ETL-style data cleaning, age-adjusted rates, trend analysis, and public-health reporting</span>
+          </div>
+          <p class="project-core-claim">
+            Evidence-based epidemiological analysis surfacing structural health disparities using age-adjusted rates and longitudinal trend data.
+            Built to make invisible inequity visible through rigorous statistical methodology.
+          </p>
+          <p>
+            Epidemiological analysis of chronic disease hospitalization data across Virginia and the Roanoke City
+            Health District, using age-adjusted rates, distribution comparisons, and longitudinal trend analysis
+            to surface structural health disparities across six major chronic conditions.
+          </p>
+          <ul class="impact-list">
+            <li>Analyzed CVD, diabetes, COPD, asthma, hypertension, and CKD hospitalization rates from the Virginia Department of Health dataset (2016–2023).</li>
+            <li>Applied age-adjusted rate normalization to enable valid cross-region comparisons.</li>
+            <li>Built an interactive dashboard to visualize trends and regional disparities over time.</li>
+          </ul>
+          <div class="tag-row">
+            <span>Python</span><span>Pandas</span><span>Statistics</span><span>Public health</span><span>VDH data</span><span>Age-adjusted rates</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Gculb/Regional-Health-Analysis" target="_blank" rel="noreferrer">View repository</a>
+            <a href="https://claude.ai/public/artifacts/3ce0ebc4-5a9b-4c88-a9a6-ed498105814d" target="_blank" rel="noreferrer">Interactive dashboard</a>
+          </div>
+
+          <!-- Key Findings Block -->
+          <div class="rag-section">
+            <div class="rag-header">
+              <p class="rag-title">Key findings</p>
+              <p class="rag-subtitle">Virginia statewide vs. Roanoke City Health District &nbsp;·&nbsp; 2016–2023 &nbsp;·&nbsp; VDH chronic disease hospitalization data</p>
+            </div>
+
+            <!-- Stat callouts -->
+            <div class="health-stats">
+              <div class="health-stat">
+                <span class="health-stat-value">#1</span>
+                <span class="health-stat-label">CVD & hypertension — leading causes of hospitalization in both regions</span>
+              </div>
+              <div class="health-stat">
+                <span class="health-stat-value">&gt; VA avg</span>
+                <span class="health-stat-label">Roanoke City age-adjusted rates across most chronic conditions</span>
+              </div>
+              <div class="health-stat">
+                <span class="health-stat-value">2016–23</span>
+                <span class="health-stat-label">Persistent gap — no closure in disparity despite post-2019 rate decline</span>
+              </div>
+              <div class="health-stat">
+                <span class="health-stat-value">6</span>
+                <span class="health-stat-label">Chronic conditions analyzed: CVD, diabetes, COPD, asthma, hypertension, CKD</span>
+              </div>
+            </div>
+
+            <div class="rag-layout" style="margin-top: 1.25rem;">
+              <div class="rag-insights">
+                <div class="insight-card warn-card">
+                  <p class="insight-metric">Persistent regional disparity across all 8 years</p>
+                  <p class="insight-body">
+                    Roanoke City consistently showed <strong>higher age-adjusted hospitalization rates</strong> than Virginia statewide for most chronic conditions from 2016 through 2023. Despite a decline after 2019, the city never closed the gap — indicating structural rather than incidental inequity.
+                  </p>
+                </div>
+                <div class="insight-card warn-card">
+                  <p class="insight-metric">CVD and hypertension dominate both regions</p>
+                  <p class="insight-body">
+                    Cardiovascular disease and hypertension represent the <strong>highest hospitalization burden</strong> in both Virginia and Roanoke City. Diabetes and high blood cholesterol consistently rank among the top contributors — forming a cluster of interrelated metabolic conditions.
+                  </p>
+                </div>
+              </div>
+              <div class="rag-insights">
+                <div class="insight-card tradeoff-card">
+                  <p class="insight-metric">Greater variability in Roanoke signals instability</p>
+                  <p class="insight-body">
+                    Box-and-whisker distributions show <strong>wider spread in Roanoke City</strong> compared to the more stable statewide average. Higher variability suggests a less predictable hospitalization burden — consistent with populations at elevated risk for preventable admissions.
+                  </p>
+                </div>
+                <div class="insight-card pass-card">
+                  <p class="insight-metric">Age-adjusted rates enable fair regional comparison</p>
+                  <p class="insight-body">
+                    Raw hospitalization counts alone are misleading because <strong>hospitalization risk scales with age</strong>. This analysis used age-adjusted rates per 100,000 to normalize for demographic differences, making Roanoke–Virginia comparisons methodologically valid rather than superficial.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </article>
       </div>
     </section>
@@ -146,7 +331,7 @@
     <section class="section" id="scientific-work">
       <div class="section-heading reveal"><p class="eyebrow">Applied scientific software</p><h2>Engineering tools for biological data.</h2></div>
       <div class="project-grid">
-        <article class="project-card featured seqcheck-card reveal">
+        <article class="project-card featured seqcheck-card reveal" data-roles="data-analytics scientific-software">
           <div class="project-content">
             <p class="project-kicker">Reproducible workflow engineering · Genomics</p>
             <h3><i class="fas fa-dna"></i> SeqCheckFlow</h3>
@@ -237,22 +422,41 @@
           </div>
         </article>
 
-        <article class="project-card reveal">
-          <p class="project-kicker">Reproducible machine learning · Sequence analysis</p>
+        <article class="project-card reveal" data-roles="data-analytics scientific-software">
+          <p class="project-kicker">Bioinformatics ML · Comparative study</p>
           <h3><i class="fas fa-brain"></i> Protein Classification</h3>
           <div class="project-role">
-            <span>Focus: Consistent model comparison and evaluation</span>
+            <span>Role: Bioinformatics / ML Engineer</span>
             <span>Stack: Python, Pandas, scikit-learn, Jupyter</span>
-            <span>Domain: Protein sequence classification</span>
+            <span>Focus: Reproducible model comparison for biological sequence classification</span>
           </div>
-          <p class="project-core-claim">Compared six supervised learning algorithms on protein sequence data using a consistent preprocessing, training, and evaluation workflow.</p>
-          <ul class="impact-list">
-            <li>Built comparable scikit-learn pipelines to keep preprocessing and evaluation consistent across models.</li>
-            <li>Used the same dataset and evaluation approach to examine how model choices affect classification performance.</li>
-            <li>Documented the analysis in a reproducible notebook workflow.</li>
-          </ul>
-          <div class="tag-row"><span>Python</span><span>scikit-learn</span><span>Pandas</span><span>Model evaluation</span></div>
-          <div class="project-links"><a href="https://github.com/Gculb/Protein-Sequence-Project" target="_blank" rel="noreferrer">Repository</a></div>
+          <p class="project-core-claim">
+            Rigorous six-algorithm comparison on protein sequences using consistent evaluation methodology.
+            Built to test which ML approach generalizes best on bioinformatics classification tasks.
+          </p>
+          <p>Supervised ML comparison across six algorithms on a protein sequence dataset, using consistent scikit-learn pipelines for preprocessing, training, and model evaluation.</p>
+          <div class="tag-row"><span>Python</span><span>scikit-learn</span><span>Pandas</span><span>Jupyter</span></div>
+          <div class="project-links">
+            <a href="https://github.com/Gculb/Protein-Sequence-Project" target="_blank" rel="noreferrer">View repository</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-roles="interactive scientific-software">
+          <p class="project-kicker">Computational chemistry</p>
+          <h3><i class="fas fa-atom"></i> Molecular Builder</h3>
+          <div class="project-role">
+            <span>Role: Computational Science Tooling Developer</span>
+            <span>Stack: JavaScript, browser UI, 3D visualization</span>
+            <span>Focus: Chemistry interaction model and molecule-building interface</span>
+          </div>
+          <p class="project-core-claim">
+            Interactive organic chemistry toolkit: sketch molecules, view 3D structures, calculate properties, and explore bonding.
+          </p>
+          <p>Browser-based tool for constructing and visualizing molecular structures interactively, connecting JavaScript UI work with computational chemistry concepts.</p>
+          <div class="tag-row"><span>JavaScript</span><span>3D visualization</span><span>Chemistry</span></div>
+          <div class="project-links">
+            <a href="https://github.com/Gculb/molecular_builder" target="_blank" rel="noreferrer">View repository</a>
+          </div>
         </article>
       </div>
     </section>
