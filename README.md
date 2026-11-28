@@ -1,6 +1,6 @@
 # Grant Culbertson — Software Engineering Portfolio
 
-I am primarily focused on software engineering, including AI systems, backend development, and full stack applications. I build software to solve practical problems and apply that engineering foundation to biological, biochemical, and chemical challenges.
+I build software across the stack and integrate AI and LLMs into practical workflows. My experience spans healthcare training, scientific computing, and specialized applications shaped around complex data and domain needs. I focus on translating those needs into useful, well-engineered software. I bring the curiosity of a researcher to engineering and enjoy staying current with research across computer science, biochemistry, and biology.
 
 This repository contains my static portfolio website, built with HTML, CSS, and JavaScript. It has no build step.
 
